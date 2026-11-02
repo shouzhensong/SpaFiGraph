@@ -1,0 +1,7 @@
+name: v3-epitope
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  # Install torch + torch-scatter before requirements.txt (README).

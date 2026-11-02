@@ -1,0 +1,8 @@
+# Install torch and matching torch-scatter first (see README).
+numpy==1.26.4
+scipy==1.15.3
+pandas==2.3.3
+scikit-learn==1.7.2
+biopython==1.84
+torch-geometric==2.5.1
+omegaconf==2.3.0
