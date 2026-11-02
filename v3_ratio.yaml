@@ -1,0 +1,274 @@
+{
+  "model": {
+    "name": "epiformer",
+    "ag_encoder": {
+      "atommp_enabled": true,
+      "edgemp_enabled": true,
+      "resmp_enabled": true,
+      "atom_mp_type": "egnn",
+      "edgemp_type": "egnn",
+      "resmp_type": "egnn",
+      "atom_in_nf": 28,
+      "atom_hidden_nf": 64,
+      "atom_out_nf": 32,
+      "atom_layers": 3,
+      "atom2res_inj": "ca_only",
+      "edge_input_dim": 100,
+      "edge_hidden_dims": [
+        64,
+        64
+      ],
+      "edge_layers": 3,
+      "feature_fusion_type": "concat",
+      "residue_dim": 105,
+      "residue_hidden_dim": 128,
+      "residue_layers": 4,
+      "num_relations": 4,
+      "plm_in_dim": 480,
+      "plm_dim": 128
+    },
+    "ab_encoder": {
+      "atommp_enabled": true,
+      "edgemp_enabled": true,
+      "resmp_enabled": true,
+      "atom_mp_type": "egnn",
+      "edgemp_type": "egnn",
+      "resmp_type": "egnn",
+      "atom_in_nf": 28,
+      "atom_hidden_nf": 64,
+      "atom_out_nf": 32,
+      "atom_layers": 3,
+      "atom2res_inj": "ca_only",
+      "edge_input_dim": 100,
+      "edge_hidden_dims": [
+        64,
+        64
+      ],
+      "edge_layers": 3,
+      "feature_fusion_type": "concat",
+      "residue_dim": 105,
+      "residue_hidden_dim": 128,
+      "residue_layers": 4,
+      "num_relations": 4,
+      "plm_in_dim": 512,
+      "plm_dim": 128
+    },
+    "geo_dim": 105,
+    "activation": "silu",
+    "epiformer": {
+      "ag_resmp_type": "egnn",
+      "ab_resmp_type": "egnn",
+      "geo_dim": 105,
+      "residue_dim": 128,
+      "residue_hidden_dim": 128,
+      "residue_layers": 4,
+      "edge_dim": 100,
+      "num_relations": 4,
+      "plm_dim": 128,
+      "ag_plm_in_dim": 480,
+      "ab_plm_in_dim": 512,
+      "n_heads": 8,
+      "attention_dropout": 0.1,
+      "ffn_expansion_factor": 4,
+      "use_pair_repr": false,
+      "pair_dim": 64,
+      "ab_feature_fusion_type": "gated",
+      "ag_feature_fusion_type": "concat",
+      "activation": "silu",
+      "dropout": 0.1324459,
+      "use_layer_norm": true,
+      "use_plm": false,
+      "update_coords": true,
+      "cross_attn_mode": "bidirectional",
+      "cross_gate_type": "scalar",
+      "null_interaction_enabled": false,
+      "null_init_scale": 0.0,
+      "complementarity_enabled": false,
+      "complementarity_hidden_dim": 16,
+      "complementarity_scale_init": 0.0,
+      "use_patch_residual": false,
+      "patch_radius": 10.0,
+      "patch_max_neighbors": 24,
+      "feature_mask": "none",
+      "use_gradient_checkpointing": false,
+      "checkpoint_segments": 2
+    },
+    "decoder": {
+      "affinity_refinement": {
+        "enabled": false,
+        "top_k": 2,
+        "temperature": 0.5,
+        "detach_routing": true,
+        "gamma_init": 0.0
+      },
+      "type": "cross_attention",
+      "sampling_strat": "top_k_lse",
+      "pool_top_k": 2,
+      "pool_temperature": 0.5,
+      "d_model": 128,
+      "n_heads": 8,
+      "decoder_layers": 2,
+      "d_ff": 128,
+      "d_k": 64,
+      "num_rbf": 16,
+      "predict_distances": true,
+      "pair_head_type": "affinity",
+      "pair_dim": 32,
+      "pair_chunk_size": 64,
+      "pair_residual_init": 0.05
+    },
+    "vat": {
+      "enabled": false,
+      "epsilon": 0.1,
+      "xi": 0.01,
+      "weight": 0.1,
+      "power_iters": 1,
+      "epi_weight": 1.0,
+      "para_weight": 1.0
+    },
+    "dropout": 0.1,
+    "use_layer_norm": true,
+    "dropout_rates": {
+      "atom_mp": 0.2,
+      "edge_mp": 0.2,
+      "res_mp": 0.1,
+      "decoder": 0.072024237,
+      "projections": 0.1
+    },
+    "epi_threshold": 0.3,
+    "para_threshold": 0.3,
+    "threshold": 0.5,
+    "use_gradient_checkpointing": false,
+    "checkpoint_segments": 2,
+    "hybrid_n_heads": 8,
+    "hybrid_attention_dropout": 0.1,
+    "hybrid_cross_attn_weight": 0.1
+  },
+  "loss": {
+    "node_prediction": {
+      "enabled": true,
+      "name": "bce",
+      "weight": 0.481570678,
+      "task": "epi_only",
+      "bce_weight": 9.324872,
+      "dice_weight": 2.2965577,
+      "smoothness_weight": 0.01,
+      "consistency_weight": 0.1,
+      "dice_enabled": true,
+      "count_regularizer_enabled": true,
+      "smoothness_enabled": false,
+      "edge_node_consistency_enabled": false,
+      "epi_alpha": 0.25,
+      "para_alpha": 0.25,
+      "gamma": 1.0,
+      "epi_pos_weight": 15.28555,
+      "para_pos_weight": 3
+    },
+    "edge_prediction": {
+      "enabled": true,
+      "name": "binary_cross_entropy",
+      "weight": 1.0,
+      "pos_weight": 58.7076536,
+      "orientation_mode": "corrected"
+    },
+    "contrastive": {
+      "enabled": false,
+      "name": "gwnce",
+      "temperature": 0.7,
+      "intra_weight": 0.1,
+      "inter_weight": 0.1,
+      "weight": 1.0
+    },
+    "gwnce": {
+      "cut_rate": 0.5,
+      "cut_way": 2,
+      "weight": 0.1
+    },
+    "focal": {
+      "gamma": 1.0,
+      "alpha": 0.25,
+      "max_gamma": 2.5,
+      "step_size": 0.02
+    },
+    "class_balance": {
+      "beta": 0.9999
+    },
+    "label_smoothing": 0.1,
+    "multi_task": true,
+    "regularization": {
+      "weight": 0.001,
+      "type": "l2"
+    },
+    "count_regularizer": {
+      "enabled": true,
+      "per_graph_matching": true,
+      "epitope_weight": 0.306774,
+      "paratope_weight": 0.1,
+      "dataset_prior": false,
+      "epitope_prior_mean": 14.6,
+      "prior_weight": 0.05,
+      "anneal_epochs": 10
+    },
+    "edge_count_regularizer": {
+      "enabled": false,
+      "weight": 0.1
+    },
+    "auxiliary_distance": {
+      "enabled": true,
+      "weight": 0.0513977,
+      "distance_weighting": true,
+      "class_balancing": true,
+      "max_distance": 32.0
+    }
+  },
+  "hparams": {
+    "train": {
+      "batch_size": 8,
+      "num_epochs": 130,
+      "learning_rate": 9.095e-05,
+      "weight_decay": 1.179e-05,
+      "kfolds": 2,
+      "grad_clip": 1.0,
+      "use_scheduler": true,
+      "scheduler": "reduce_lr_on_plateau",
+      "regularization": {
+        "l2_lambda": 0.0001,
+        "label_smoothing": 0.1,
+        "use_l2_reg": false
+      }
+    },
+    "model": {
+      "edge_cutoff": 10.0,
+      "interaction_cutoff": 8.0
+    }
+  },
+  "callbacks": {
+    "early_stopping": {
+      "patience": 10,
+      "min_delta": 0.0001,
+      "mode": "min"
+    }
+  },
+  "dataset": {
+    "plm_type": "esm2_650m",
+    "graph_num_relations": 4
+  },
+  "seed": 42,
+  "training": {
+    "epochs": 130,
+    "batch_size": 8,
+    "patience": 10,
+    "min_delta": 0.0001,
+    "gradient_clip": 1.0,
+    "lambda_fingerprint": 0.05,
+    "lambda_region": 0.02,
+    "lambda_differential": 1.0,
+    "scheduler": {
+      "factor": 0.5,
+      "patience": 5,
+      "min_lr": 1e-07
+    },
+    "initialization": "native_second_construction"
+  },
+  "threshold": 0.3
+}
