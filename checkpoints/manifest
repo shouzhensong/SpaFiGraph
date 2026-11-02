@@ -1,0 +1,82 @@
+{
+  "checkpoints": [
+    {
+      "file": "v3_ratio_seed123.pt",
+      "bytes": 21816549,
+      "sha256": "c49eb9c1cd04ede3178b560e53daf59d6cd80f268fbeecad47f3f1b4f11c109d",
+      "strict_loading": "PASS",
+      "tensor_identity": "PASS",
+      "split": "ratio",
+      "seed": 123,
+      "source_checkpoint_sha256": "d5fcf69d27532dff32140c41d7aacf6112bfae49bffa25bb54b7bdf7f60e6eaf",
+      "source_epoch": 39,
+      "source_monitor_value": 8.909488309513439,
+      "exported_content": "native model_state_dict only; optimizer, RNG and host paths removed"
+    },
+    {
+      "file": "v3_ratio_seed42.pt",
+      "bytes": 21815976,
+      "sha256": "03d753937e3383023d858c681e06cc081d9b4deda90af69fe49104de1448740e",
+      "strict_loading": "PASS",
+      "tensor_identity": "PASS",
+      "split": "ratio",
+      "seed": 42,
+      "source_checkpoint_sha256": "60c2a7ea096058e871c72e0fbd65a8ae6c3e5bab2a09340b6e8c0ed7f80ab77b",
+      "source_epoch": 35,
+      "source_monitor_value": 9.011565230109476,
+      "exported_content": "native model_state_dict only; optimizer, RNG and host paths removed"
+    },
+    {
+      "file": "v3_ratio_seed456.pt",
+      "bytes": 21816549,
+      "sha256": "e9dbe11ae7c70e26b006b3d633a70a399d1f5c994a3aa92f7616edf5fc00f2b2",
+      "strict_loading": "PASS",
+      "tensor_identity": "PASS",
+      "split": "ratio",
+      "seed": 456,
+      "source_checkpoint_sha256": "ee1f8eaa07036d8d946061892a282ad4edaa76a31c0399053544b9fcd43ad4ef",
+      "source_epoch": 35,
+      "source_monitor_value": 9.08663196997209,
+      "exported_content": "native model_state_dict only; optimizer, RNG and host paths removed"
+    },
+    {
+      "file": "v3_group_seed123.pt",
+      "bytes": 21816357,
+      "sha256": "f76c64bef9393d1efb9c35b5672b889005e6c1b1cb17345e3b5c9be7f81543e9",
+      "strict_loading": "PASS",
+      "tensor_identity": "PASS",
+      "split": "group",
+      "seed": 123,
+      "source_checkpoint_sha256": "a956a9a695ccb16eff90d9715aee2cc28f9876d5f1d738bdf691ce77351bb01c",
+      "source_epoch": 34,
+      "source_monitor_value": 9.965040055188267,
+      "exported_content": "native model_state_dict only; optimizer, RNG and host paths removed"
+    },
+    {
+      "file": "v3_group_seed42.pt",
+      "bytes": 21815784,
+      "sha256": "93d8b103183cc8b4128246fb702fd76da966378ec7427465542c2d09ca1fb83e",
+      "strict_loading": "PASS",
+      "tensor_identity": "PASS",
+      "split": "group",
+      "seed": 42,
+      "source_checkpoint_sha256": "d45bdcb5af40d9f66e03295374a801977a18f8f9a7dbce87f88626f312d2cebd",
+      "source_epoch": 46,
+      "source_monitor_value": 9.509551416743886,
+      "exported_content": "native model_state_dict only; optimizer, RNG and host paths removed"
+    },
+    {
+      "file": "v3_group_seed456.pt",
+      "bytes": 21816357,
+      "sha256": "c06664348a81c773317dc645726e7707715caa60d62cfd373ba475d891406a71",
+      "strict_loading": "PASS",
+      "tensor_identity": "PASS",
+      "split": "group",
+      "seed": 456,
+      "source_checkpoint_sha256": "9ea3386918b2d87b5f660f0160fdc356a16bd291e06eb9cc57d8831dbc2f9814",
+      "source_epoch": 46,
+      "source_monitor_value": 9.427119146693837,
+      "exported_content": "native model_state_dict only; optimizer, RNG and host paths removed"
+    }
+  ]
+}
