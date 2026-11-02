@@ -5,7 +5,7 @@ prediction: PDB processing, 105D residue features, isolated-partner 7D shape
 features, model, complete training objectives, frozen-checkpoint inference and
 saved-prediction evaluation.
 
-[中文说明](README_zh.md) · [Data format](docs/DATA_FORMAT.md) ·
+[Data format](docs/DATA_FORMAT.md) ·
 [Architecture](docs/ARCHITECTURE.md) · [Reproduction](docs/REPRODUCTION.md) ·
 [Validation](docs/VALIDATION.md) · [Licensing status](LICENSE-NOTICE.md)
 
