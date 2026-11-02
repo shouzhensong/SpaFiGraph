@@ -177,24 +177,3 @@ Metrics refer to the exact nodes in the prepared manifest. They do not
 automatically recreate the original surface subset or a literature-model common
 coverage panel. Undefined AP/AUC values are retained as missing, with macro valid
 counts. Only load trusted PyTorch graph/checkpoint files.
-
-## GitHub distribution
-
-Commit the source tree and metadata. `.gitignore` excludes local datasets, run
-outputs and binary checkpoints. Publish the six `.pt` files or the separate
-weights ZIP as a GitHub Release asset, together with `checkpoints/manifest.json`.
-The source ZIP and weights ZIP can be extracted into the same parent directory.
-There is no fabricated download URL; the owner must create the repository/release
-before a public download link can be added. No repository was created by this
-packaging task.
-
-The repository-wide license remains unspecified at the owner's request. Add
-appropriate terms covering upstream and new contributions before presenting it
-as OSI-licensed open source.
-
-## Attribution
-
-Built on [EpiFormer](https://github.com/mansoor181/epiformer), reference commit
-`f420745e28adf759ccdab327d06459da9a9382fe`. See
-`THIRD_PARTY_NOTICES.md` and `docs/source_provenance.json`. No unpublished
-manuscript title, author list, DOI or performance claim has been invented.
