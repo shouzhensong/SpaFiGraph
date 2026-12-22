@@ -1,4 +1,4 @@
-# SFiGA-Epi
+# SpaFiGraph
 
 Complete V3 implementation for antibody-conditioned residue-level epitope
 prediction: PDB processing, 105D residue features, isolated-partner 7D shape
