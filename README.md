@@ -7,7 +7,7 @@ SpaFiGraph predicts **which residues on an antigen are likely to be recognized b
 ## How it works
 
 <p align="center">
-  <img src="assets/spafigraph_architecture.png" alt="SpaFiGraph architecture showing antigen and antibody residue graphs, the encoder and decoder, spatial fingerprint matching, and fingerprint-guided local attention" width="100%">
+  <img src="assets/figure1.png" alt="SpaFiGraph architecture showing antigen and antibody residue graphs, the encoder and decoder, spatial fingerprint matching, and fingerprint-guided local attention" width="100%">
 </p>
 
 SpaFiGraph builds separate residue graphs for the antigen and antibody. Each node combines a 105-dimensional residue descriptor with seven shape features computed for each binding partner in isolation. The encoder uses relation-specific graph message passing and bidirectional cross-attention. The decoder produces a score for each antigen–antibody residue pair.
